@@ -14,7 +14,7 @@ Claude Code 스킬 모음이다. 빌드, 린트, 테스트 설정은 없다. 스
   - 직접 고치지 말고 `npx skills update`로 갱신한다. 손으로 고치면 lock 파일의 해시와 어긋난다.
   - `npx skills update`는 `.claude/skills/<이름>`을 `.agents/skills/<이름>`을 가리키는 심볼릭 링크로 바꾼다. 갱신한 뒤에는 링크를 지우고 `.agents/skills/<이름>`을 복사해 넣어 두 곳에 실제 파일이 있게 유지한다. 그다음 `npx skills check`로 최신인지 확인한다.
   - 지울 때는 두 폴더와 `skills-lock.json` 항목을 모두 정리한다(커밋 `2a01cd7`). `claude-md-improver`는 이렇게 지웠고, 지금은 claude-md-management 플러그인으로 쓴다.
-- **이 저장소에서 만든 스킬**: `sheets-creator`, `youngabu-band-post`
+- **이 저장소에서 만든 스킬**: `sheets-creator`, `youngabu-band-post`, `video-narration`
   - `.claude/skills/`에만 있고 `skills-lock.json`에는 없다. 여기서 직접 고친다.
   - 새 스킬도 `.claude/skills/<이름>/`에 만든다.
 
@@ -29,6 +29,7 @@ Claude Code 스킬 모음이다. 빌드, 린트, 테스트 설정은 없다. 스
     - 모델은 처음 한 번 huggingface.co에서 받고, 파일은 us.aws.cdn.hf.co에서 내려온다. 이 환경에는 두 호스트를 허용해 두었다.
     - xethub 호스트는 막혀 있으니 `HF_HUB_DISABLE_XET=1`을 붙여 받는다. 받은 뒤에는 `HF_HUB_OFFLINE=1`로 돌린다.
   - `sheets-creator/scripts/pdf_to_images.py`는 pypdfium2가 필요하다.
+  - `video-narration/scripts/narrate.py`는 표준 라이브러리와 ffmpeg만 쓴다. TTS는 Google Cloud Text-to-Speech REST API이고, 클라우드 세션에서는 프록시가 인증을 넣는다. 숨은 옵션 `--fake-tts`는 TTS 대신 사인파를 넣어 시간 맞추기와 영상 합치기만 확인한다.
   - 테스트 코드는 없다. 고친 뒤에는 작업용 임시 폴더의 샘플 이미지로 직접 실행해서 확인한다.
 
 ## sheets-creator 구조
